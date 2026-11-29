@@ -156,7 +156,8 @@ _ERR_MSG:
 ; 4700 - End Of Overlay
 ; ======================================================================
 ;
-FREE_OVERLAYE	EQU	OVERLY + $200 - $
+	; Check the overlay size for correctness
+	OVERLAY_END FREE_OVERLAYE
 ;
 	; FILL to end of REGION
 	DC	FREE_OVERLAYE - 1,0

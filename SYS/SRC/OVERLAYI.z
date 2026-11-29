@@ -51,6 +51,12 @@ _unsupported:
 	ld	a,ILLDOSFUN$
 	or	a
 	ret
-FREE_OVERLAYI	EQU	OVERLY+$200-$
-	assert	FREE_OVERLAYI >= 0
+;
+; ======================================================================
+; 4700 - End Of Overlay
+; ======================================================================
+;
+	; Check the overlay size for correctness
+	OVERLAY_END FREE_OVERLAYI
+	;
 	DC	FREE_OVERLAYI,0

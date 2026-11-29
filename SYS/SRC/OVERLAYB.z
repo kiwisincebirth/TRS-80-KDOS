@@ -249,7 +249,8 @@ _api_WRITE:
 ; 4700 - End Of Overlay
 ; ======================================================================
 ;
-FREE_OVERLAYB	EQU	OVERLY + $200 - $
+	; Check the overlay size for correctness
+	OVERLAY_END FREE_OVERLAYB
 ;
 	; FILL to end of REGION
 	DC	FREE_OVERLAYB - 1,0

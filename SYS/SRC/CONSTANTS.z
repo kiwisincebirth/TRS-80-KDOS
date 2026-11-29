@@ -657,3 +657,18 @@ PAGE_CODE macro pagenum
 	ld	(PICOPAGENUM),a
 	pop	af
 endm
+;
+; OVERLAY MACROS
+; ----------------------------------------------------------------------
+
+; Use this at end of overlay to
+; all free Space to be Checked and Reported
+; pass the label to set with free bytes
+; OVERLAY_END FREE_OVERLAYZ
+;
+OVERLAY_END macro freelabel
+freelabel	EQU OVERLY + $200 - $
+		assert	freelabel >= 0
+endm
+
+; ----------------------------------------------------------------------

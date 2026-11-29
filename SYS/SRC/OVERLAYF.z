@@ -340,7 +340,8 @@ _killfile
 ; 4700 - End Of Overlay
 ; ======================================================================
 ;
-FREE_OVERLAYF	EQU	OVERLY + $200 - $
+	; Check the overlay size for correctness
+	OVERLAY_END FREE_OVERLAYF
 ;
 	; FILL to end of REGION
 	DC	FREE_OVERLAYF - 1,0

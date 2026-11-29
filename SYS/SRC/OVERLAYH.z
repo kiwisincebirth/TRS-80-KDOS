@@ -50,7 +50,8 @@ endif
 ; 4700 - End Of Overlay
 ; ======================================================================
 ;
-FREE_OVERLAYH	EQU	OVERLY + $200 - $
+	; Check the overlay size for correctness
+	OVERLAY_END FREE_OVERLAYH
 ;
 	; FILL to end of REGION
 	DC	FREE_OVERLAYH , 0

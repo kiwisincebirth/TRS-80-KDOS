@@ -75,7 +75,8 @@ _dtComplete
 ; 4700 - End Of Overlay
 ; ======================================================================
 ;
-FREE_OVERLAYT	EQU	OVERLY + $200 - $
+	; Check the overlay size for correctness
+	OVERLAY_END FREE_OVERLAYT
 ;
 	; FILL to end of REGION
 	DC	FREE_OVERLAYT , $0D

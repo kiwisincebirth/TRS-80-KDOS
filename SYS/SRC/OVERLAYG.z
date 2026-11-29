@@ -242,7 +242,8 @@ _LRL_FCB:
 ; 4700 - End Of Overlay
 ; ======================================================================
 ;
-FREE_OVERLAYG	EQU	OVERLY + $200 - $
+	; Check the overlay size for correctness
+	OVERLAY_END FREE_OVERLAYG
 ;
 	; FILL to end of REGION
 	DC	FREE_OVERLAYG - 1,0

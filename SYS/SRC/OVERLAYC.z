@@ -341,8 +341,9 @@ _call_reject:
 ; ======================================================================
 ; 4700 - End Of Overlay
 ; ======================================================================
-
-FREE_OVERLAYC	EQU	OVERLY + $200 - $
+;
+	; Check the overlay size for correctness
+	OVERLAY_END FREE_OVERLAYC
 ;
 	; FILL to end of REGION
 	DC	FREE_OVERLAYC - 1,0

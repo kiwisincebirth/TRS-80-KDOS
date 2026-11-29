@@ -133,7 +133,8 @@ _STR_BUFF:
 ; 4700 - End Of Overlay
 ; ======================================================================
 ;
-FREE_OVERLAYO	EQU	OVERLY + $200 - $
+	; Check the overlay size for correctness
+	OVERLAY_END FREE_OVERLAYO
 ;
 	; FILL to end of REGION
 	DC	FREE_OVERLAYO , $0D

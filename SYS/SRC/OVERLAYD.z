@@ -238,7 +238,8 @@ DIRABORT DB 0
 ; 4700 - End Of Overlay
 ; ======================================================================
 ;
-FREE_OVERLAYD	EQU	OVERLY + $200 - $
+	; Check the overlay size for correctness
+	OVERLAY_END FREE_OVERLAYD
 ;
 	; FILL to end of REGION
 	DC	FREE_OVERLAYD - 1 ,0
