@@ -11,6 +11,7 @@ New Features
 * [RS] IOCHECK.BAS and SIMPLEIO.BAS hardware tests under SYS/test in the SD-card build
 * [MP] Added "/USR" directory for common files (poor man's PATH)
 * [MP] ASSIGN command to map Logical Drives :1 thru :9
+* [MP] BOOT command, REBOOT RESTART, jumps to $0 in ROM
 * [MP] COPY command with supports Paths, Logical Drives and Wildcards
 * [MP] DIR command fully supports Paths, Logical Drives and Wildcards 
 * [MP] DEL command with supports Paths, Logical Drives and Wildcards

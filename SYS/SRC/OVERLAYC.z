@@ -228,7 +228,10 @@ LOOKUPTAB
 	; Ordering is important! Longer names "DIR" should appear before shorter "DI"
 	DB	'ASSIGN',0
 	SUPERV	S_ASSIGNCMD
-
+	;
+	DB	'BOOT',0
+	JP	$0
+	;
 	DB	'CD',0
 	SUPERV	S_CDCMD
 	;
@@ -285,6 +288,12 @@ LOOKUPTAB
 	;
 	DB	'PWD',0
 	SUPERV	S_PWDCMD
+	;
+	DB	'REBOOT',0
+	JP	$0
+	;
+	DB	'RESTART',0
+	JP	$0
 	;
 	DB	'RENAME',0
 	SUPERV	S_RENCMD

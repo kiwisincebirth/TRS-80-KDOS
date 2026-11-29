@@ -276,6 +276,7 @@ Below is a summary of the suppoerted DOS commands.
 |--------------------|--------------------------------|----------------------|
 | ASSIGN {d}:{path}  | Map virtual drive to directory |                      |
 | AUTO               | Process a command at bootup    |                      |
+| BOOT               | Reboot the computer            | REBOOT RESTART       |
 | CD {dirName}       | Set working directory          |                      |
 | COPY {file} {dest} | Copy one or more files         | CP                   |
 | CWD                | Display current directory      | PWD                  |
@@ -291,6 +292,33 @@ Below is a summary of the suppoerted DOS commands.
 | MOVE {f1} {f2}     | Move a file or directory       | MV                   |
 | RENAME {f1} {f2}   | Rename a file or directory     | REN                  |
 
+
+#### Command Syntax
+
+When reading the command the syntax follows these rules 
+
+```text
+COMMAND [ <VALUE> | EXIT ] 
+
+Where:
+  <VALUE>   Placeholder for a users Value
+  [ ]       An Optional element
+  [ ... ]   An Optional element that can be repeated
+  |         Alternative choice
+```
+
+eg. In the above command you could type "COMMAND", "COMMAND MYVALUE" or "COMMAND STOP"
+
+Some Common Values
+
+| Value       | Description                                               |
+|-------------|-----------------------------------------------------------|
+| <D>         | A logical Drive Number (1-9)                              |
+| <DIRECTORY> | Defines the name of a directory e.g. GAMES                |
+| <FILESPEC>  | Defines an actual filename,or a pattern e.g. /GAMES/*.CMD |
+| <PATH>      | Defines a path to a directory e.g. /GAMES/BIG5            |
+| <PATTERN>   | A filename pattern e.g. *.CMD                             |
+
 ### ASSIGN
 
 The `ASSIGN` command maps virtual drive numbers `1` through `9` to directories 
@@ -305,25 +333,23 @@ The current assignments are persisted in the file `/SYS/ASSIGN.CFG`
 #### Syntax
 
 ```text
-ASSIGN
-ASSIGN <D>:<PATH>
-ASSIGN <D>:
+ASSIGN [ [ <D>: ] [ <PATH> ] ] 
+
+Where:
+  <D>    Virtual drive digit from 1 to 9.
+  <PATH> Target directory path to be assigned 
 ```
 
-Usage:
+#### Usage:
 * Run ASSIGN with no arguments to display all currently configured mappings:
 * Run ASSIGN Specifying a drive digit (1–9), a colon (:), and a directory path to create or overwrite a mapping
 * Run ASSIGN Specifying a drive digit (1-9), and a colon (with no path) to clear that virtual drive mapping
 
-Where:
-* <D>: Virtual drive digit from 1 to 9.
-* <PATH>: Target directory path (for example, /DOCS or DOCS). 
-
-#### EXAMPLES
+#### Examples
 
 | Command        | Description                             |
 |----------------|-----------------------------------------|
-| ASSIGN         | List current assigments                 |
+| ASSIGN         | List current logical drive assignments  |
 | ASSIGN 1:/DOCS | Map the :1 drive to the /DOCS directory |
 | ASSIGN 1:      | Remove the drive :1 mapping             |
 
@@ -333,6 +359,16 @@ This command is not yet implemented.
 
 Command is saved in `/SYS/AUTO.CFG`
 
+### BOOT Command
+
+Reboot, the computer. Alias is REBOOT and RESTART
+
+#### Syntax
+
+```text
+BOOT
+```
+
 ### CD Command
 
 Changes the Current Working Directory
@@ -340,10 +376,11 @@ Changes the Current Working Directory
 #### Syntax
 
 ```text
-CD {directory}
-```
+CD <PATH>
+
 Where:
-* {directory} — A directory to change to. When specifying a directory
+  <PATH>   The path of a directory to change to.
+```
 
 #### Examples
 
@@ -364,13 +401,14 @@ destination files with the same name are overwritten without prompting).
 #### Syntax
 
 ```text
-COPY {sourceFileSpec} {destFileSpec}
+COPY <SourceFILESPEC> <DestFILESPEC>
+
+Where
+  <SourceFILESPEC>   A single filename, a path with a filename,
+      or a pattern containing * wildcards (case-insensitive).
+  <DestFILESPEC>     A destination filename, a directory path (ending with / or \,
+      or naming an existing directory), or a wildcard pattern such as *.BAK.
 ```
-Where:
-* {sourceFileSpec} — A single filename, a path with a filename, or a pattern
-  containing * wildcards (case-insensitive).
-* {destFileSpec} — A destination filename, a directory path (ending with / or \,
-  or naming an existing directory), or a wildcard pattern such as *.BAK.
 
 #### Examples
 
@@ -428,10 +466,13 @@ not directories, or files in sub-directories
 #### Syntax
 
 ```text
-DEL {fileSpec} [,{fileSpec} ...]
+DEL <FILESPEC> [ <FILESPEC> ... ]
+
+#### Where:
+
+  <FILESPEC> A single filename, a path with a filename, or a pattern
+      containing * wildcards (case-insensitive).
 ```
-Where:{fileSpec} — A single filename, a path with a filename, or a pattern
-containing * wildcards (case-insensitive).
 
 #### Examples
 
@@ -461,40 +502,40 @@ an invalid name or missing target), returns a DOS error status.
 
 ### DIR Command
 
-List files and subdirectories on the storage volume. Alias supported: `LS`.
+Lists files and directories. Alias supported: `LS`.
 
 #### Syntax
 
 ```text
-DIR
-DIR <PATTERN>
-DIR :<D>
-DIR <PATTERN>:<D>
-DIR /<PATH>[/<PATTERN>]
-DIR ./<PATH>[/<PATTERN>]
-DIR ../<PATH>[/<PATTERN>]
-```
+DIR [ . | .. ] [ / ] [ <PATH> ] [ / ] [ <PATTERN> ] [ :<D> ]
 
-Where
-* PATTERN - Optional filename or wildcard filter (* and ?). Defaults to * (all entries).
-* :D - Optional postfixed logical drive number (1–9), targets the directory mapped via ASSIGN
-* /PATH: Explicit path anchored at the root directory (for example, DIR /SYS or DIR /SYS/*.SYS).
-* ./PATH: Explicit path relative to the current working directory (for example, DIR ./GAMES).
-* ../PATH: Explicit path relative to the parent of the current working directory (for example, DIR ../TEMP).
-* :D Cannot be combined with path prefixes (/, ./, ../).
+Where:
+  <PATH>    Directory or slash-separated path (such as BASIC or /GAMES/ADVENT)
+  <PATTERN> Filename or wildcard mask (such as *.CMD or ZORK.*)
+  <D>       Drive number (1-9); allowed when no path prefix is given.
+```
 
 #### Examples
 
-| Command        | Description                                  |
-|----------------|----------------------------------------------|
-| DIR            | List all files in current directory          |
-| DIR *.BAS      | List all BAS files in current directory      |
-| DIR :2         | List all files in logical drive :2           |
-| DIR *.BAS:2    | List all BAS files in logical drive :2       |
-| DIR /SYS       | List all files in /SYS directory             |
-| DIR /SYS/*.SYS | List all SYS files in /SYS directory         |
-| DIR ./GAMES    | List all files in GAMES sub-directory        |
-| DIR ../GAMES   | List all files in GAMES parent sub-directory |
+| Command            | Description                                        |
+|--------------------|----------------------------------------------------|
+| DIR                | List all files in current directory                |
+| DIR ..             | List all files in the parent directory             |
+| DIR *.CMD          | List all CMD files in current directory            |
+| DIR ../*.CMD       | List all CMD files in parent directory             |
+| DIR :2             | List all files in logical drive :2                 |
+| DIR *.CMD:2        | List all CMD files in logical drive :2             |
+| DIR /SYS           | List all files in the roots /SYS directory         |
+| DIR /SYS/*.SYS     | List all .SYS files in /SYS directory              |
+| DIR ../GAMES       | List all files in parent's GAMES sub-directory     |
+| DIR ../GAMES/*.CMD | List all CMD files in parent's GAMES sub-directory |
+| DIR GAMES          | List all files in GAMES sub-directory              |
+| DIR GAMES/*.CMD    | List all CMD files in GAMES sub-directory          |
+| DIR GAMES/ADVENT   | List all files in GAMES/ADVENT sub-directory       |
+
+Note: In the last example. If the ADVENT is found as a directory, then it will
+list the files in that directory. If NOT a directory then it will display
+the file called "ADVENT" if it exists
 
 #### Viewing Behavior
 
@@ -512,13 +553,12 @@ This currently will enable or disable the Real Time Clock
 #### Syntax
 
 ```text
-EI
-DI
-```
+EI | DI
 
 Where:
-- EI - enable interrupts
-- DI - disables interrupts
+  EI   Enable interrupts
+  DI   Disables interrupts
+```
 
 ### FREE Command
 
@@ -553,9 +593,11 @@ Allows an executable file (CMD) to be loaded into memory, but not executed.
 #### Syntax
 
 ```text
-LOAD {fileSpec}
+LOAD <FILESPEC>
+
+Where:
+  <FILESPEC>   A CMD filename to load
 ```
-Where:{fileSpec} — A CMD filename to load
 
 CAUTION: This could conflict with a BASIC program resident in memory
 
@@ -566,10 +608,12 @@ Create a new directory
 #### Syntax
 
 ```text
-MKDIR {directory}
-```
+MKDIR <DIRECTORY>
 
-Where:{directory} — The name of the directory to create
+Where:
+  <DIRECTORY>   The name of the directory to create
+
+```
 
 ### MOVE Command
 
@@ -580,12 +624,14 @@ Wildcard matching applies to files only; subdirectories and hidden/system files 
 #### Syntax
 
 ```text
-MOVE {source} {dest}
-```
+MOVE <SourceFILESPEC> <DestFILESPEC>
 
 Where:
-- {source} — A single file or directory name, a path, or a file wildcard pattern containing * (case-insensitive).
-- {dest} — A new name, a target directory path, or a wildcard pattern such as *.OLD or MYWORK.*.
+  <SourceFILESPEC>   A single file or directory name, a path, or a 
+      file wildcard pattern containing * (case-insensitive).
+  <SourceFILESPEC>   A new name, a target directory path, or a 
+      wildcard pattern such as *.OLD or MYWORK.*.
+```
 
 Note: The use of logical drive numbers (:1-:9) on {source} and {dest}
 is resolved independently of one another. 
@@ -625,12 +671,14 @@ Cross-path or cross-drive renames are not supported. Use MOVE for this.
 #### Syntax
 
 ```text
-REN {source} {dest}
-```
+RENAME <SourceFILESPEC> <DestFILESPEC>
 
 Where:
-- {source} — A single file or directory name, a path, or a file wildcard pattern containing * (case-insensitive).
-- {dest} — A new name, or a wildcard pattern such as *.OLD or MYWORK.*; cannot specify a different directory
+  <SourceFILESPEC>   A single file or directory name, a path, or a
+      file wildcard pattern containing * (case-insensitive).
+  <SourceFILESPEC>   A new name, a target directory path, or a
+      wildcard pattern such as *.OLD or MYWORK.*.
+```
 
 Note: REN keeps the renamed item in {source}'s directory (unlike how MOVE works). 
 This means that {dest} cannot specify a different directory or logical drive
