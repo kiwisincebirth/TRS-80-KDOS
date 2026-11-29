@@ -1,0 +1,117 @@
+; ======================================================================
+;       	KDOS
+;	based on TRSDOS, LDOS, and NEWDOS/80 for Model 1
+;
+;     INTERNAL DOS COMMAND LOOKUP TABLE
+;	part Of Overlay C, but separate so can be relocated
+;	when running Paged it is loaded into a DATA Page
+;       when running non-pages it is included in OverlayC
+;
+;     Source Code Created By : kiwisincebirth - 2026
+;     [https://github.com/kiwisincebirth/TRS-80]
+;
+; ======================================================================
+;     NOTE: this code has been formatted with 8 spaces per tab
+; ----------------------------------------------------------------------
+;
+CMDLOOKUPTAB
+	;
+	; internal command lookup table, with THREE BYTE INSTRUCTIONS!!!!
+	; Ordering is important! Longer names "DIR" should appear before shorter "DI"
+	;
+	DB	'ASSIGN',0
+	SUPERV	S_ASSIGNCMD
+	;
+	DB	'BOOT',0
+	JP	$0
+	;
+	DB	'CD',0
+	SUPERV	S_CDCMD
+	;
+	DB	'COPY',0
+	SUPERV	S_COPYCMD
+	;
+	DB	'CP',0
+	SUPERV	S_COPYCMD
+	;
+	DB	'CWD',0
+	SUPERV	S_PWDCMD
+	;
+	DB	'DELETE',0
+	SUPERV	S_DELCMD
+	;
+	DB	'DEL',0
+	SUPERV	S_DELCMD
+	;
+	DB	'DIR',0
+	SUPERV	S_DIRCMD
+	;
+	DB	'DI',0
+	JP	_int_disable
+	;
+	DB	'EI',0
+	JP	_int_enable
+	;
+	DB	'FREE',0
+	SUPERV	S_FREECMD
+	;
+	DB	'HELP',0
+	SUPERV	S_HELPCMD
+	;
+	DB	'KILL',0
+	SUPERV	S_DELCMD
+	;
+	DB	'LOAD',0
+	SUPERV	S_LOADCMD
+	;
+	DB	'LS',0
+	SUPERV	S_DIRCMD
+	;
+	DB	'MD',0
+	SUPERV	S_MDCMD
+	;
+	DB	'MKDIR',0
+	SUPERV	S_MDCMD
+	;
+	DB	'MOVE',0
+	SUPERV	S_MOVCMD
+	;
+	DB	'MV',0
+	SUPERV	S_MOVCMD
+	;
+	DB	'PWD',0
+	SUPERV	S_PWDCMD
+	;
+	DB	'REBOOT',0
+	JP	$0
+	;
+	DB	'RESTART',0
+	JP	$0
+	;
+	DB	'RENAME',0
+	SUPERV	S_RENCMD
+	;
+	DB	'REN',0
+	SUPERV	S_RENCMD
+	;
+	DB	'RM',0
+	SUPERV	S_DELCMD
+	;
+	DB	'RMDIR',0
+	SUPERV	S_DELCMD
+	;
+	; table terminator
+	DB	0
+
+; ======================================================================
+; Commands That dont fit in 3 Bytes
+; ======================================================================
+;
+_int_disable
+	DI
+	JP	@EXIT
+;
+_int_enable
+	EI
+	JP	@EXIT
+;

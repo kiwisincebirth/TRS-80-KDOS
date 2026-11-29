@@ -50,6 +50,7 @@
     <None Include="SYS\SRC\BASIC-TIME.z" />
     <None Include="SYS\SRC\BASIC-USR.z" />
     <None Include="SYS\SRC\BOOT.z" />
+    <None Include="SYS\SRC\COMMAND.z" />
     <None Include="SYS\SRC\CONSTANTS.z" />
     <None Include="SYS\SRC\DOS-HISTORY.z" />
     <None Include="SYS\SRC\HISTORY-CONFIG.z" />

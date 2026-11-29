@@ -43,6 +43,12 @@ VIRTUAL_PAGE _basic_overc, PAGE_OVERLAYC
 include	overlayc.z
 VIRTUAL_END
 
+; (Internal) DOS Command Lookup Table
+; This is located in a Virtual Data Page
+VIRTUAL_DATA DPAGE_CMDLOOKUPTAB
+include	command.z
+VIRTUAL_DATA_END
+
 ; DIR Command
 ; No ret from this, back to dos
 VIRTUAL_PAGE _basic_overd, PAGE_OVERLAYD

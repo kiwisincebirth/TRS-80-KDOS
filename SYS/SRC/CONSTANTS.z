@@ -581,6 +581,8 @@ DPAGE_DOSHISTORY EQU 	33	; Seven consecutive pages: history/draft and state
 DPAGE_BIO_WORK	EQU	40
 ; CMD uses one callable code page; only its copied text is banked.
 DPAGE_BASICCMD 	EQU 	41
+; OVERLAYC uses a data page to maintain its command lookup table
+DPAGE_CMDLOOKUPTAB EQU	42
 ;
 ; BANK PAGING MACROS
 ; ----------------------------------------------------------------------

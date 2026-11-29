@@ -121,9 +121,15 @@ _parseDos:
 	; hl has pointer to the command buffer noting this is a l2 BASIC (-1) pointer.
 	; which is currently the '#' character
 	;
+ifdef @D_PICOENHANCED
+	; COMMAND LOOKUP TABLE
+	; If enhanced by Banked Paging, then switch data bank for cmd lookup
+	PAGE_DATA	DPAGE_CMDLOOKUPTAB
+endif
+	;
 	ld	(SAVBUFF),hl	; save this address for reuse
-	ld	de,LOOKUPTAB	; table lookup address
-
+	ld	de,CMDLOOKUPTAB	; table lookup address
+	;
 	; start command lookup
 _LOOK1
 	; check the command with the table entry
@@ -223,92 +229,14 @@ DOTCMD
 SAVBUFF
 	DW	0		; address of buffer containing command
 	;
-LOOKUPTAB
-	; internal command lookup table, with three byte instruction
-	; Ordering is important! Longer names "DIR" should appear before shorter "DI"
-	DB	'ASSIGN',0
-	SUPERV	S_ASSIGNCMD
+;
+ifndef @D_PICOENHANCED
 	;
-	DB	'BOOT',0
-	JP	$0
+	; COMMAND LOOKUP TABLE
+	; If not enhanced by Banked Paging, then included in Overlay
 	;
-	DB	'CD',0
-	SUPERV	S_CDCMD
-	;
-	DB	'COPY',0
-	SUPERV	S_COPYCMD
-	;
-	DB	'CP',0
-	SUPERV	S_COPYCMD
-	;
-	DB	'CWD',0
-	SUPERV	S_PWDCMD
-	;
-	DB	'DELETE',0
-	SUPERV	S_DELCMD
-	;
-	DB	'DEL',0
-	SUPERV	S_DELCMD
-	;
-	DB	'DIR',0
-	SUPERV	S_DIRCMD
-	;
-	DB	'DI',0
-	JP	_int_disable
-	;
-	DB	'EI',0
-	JP	_int_enable
-	;
-	DB	'FREE',0
-	SUPERV	S_FREECMD
-	;
-	DB	'HELP',0
-	SUPERV	S_HELPCMD
-	;
-	DB	'KILL',0
-	SUPERV	S_DELCMD
-	;
-	DB	'LOAD',0
-	SUPERV	S_LOADCMD
-	;
-	DB	'LS',0
-	SUPERV	S_DIRCMD
-	;
-	DB	'MD',0
-	SUPERV	S_MDCMD
-	;
-	DB	'MKDIR',0
-	SUPERV	S_MDCMD
-	;
-	DB	'MOVE',0
-	SUPERV	S_MOVCMD
-	;
-	DB	'MV',0
-	SUPERV	S_MOVCMD
-	;
-	DB	'PWD',0
-	SUPERV	S_PWDCMD
-	;
-	DB	'REBOOT',0
-	JP	$0
-	;
-	DB	'RESTART',0
-	JP	$0
-	;
-	DB	'RENAME',0
-	SUPERV	S_RENCMD
-	;
-	DB	'REN',0
-	SUPERV	S_RENCMD
-	;
-	DB	'RM',0
-	SUPERV	S_DELCMD
-	;
-	DB	'RMDIR',0
-	SUPERV	S_DELCMD
-	;
-	; table terminator
-	DB	0
+	include	command.z
+endif
 ;
 ; ----------------------------------------------------------------------
 ;
@@ -380,20 +308,6 @@ _ALPHACHECK:
 	cp	26		; compare with lower case Z
 	ret			; returning the C result
 ;
-; ======================================================================
-;
-_int_disable
-	DI
-	JP	@EXIT
-;
-_int_enable
-	EI
-	JP	@EXIT
-;
-; ======================================================================
-; 4700 - End Of Overlay
-; ======================================================================
-;
 ; @CMNDI entry, shared by paged and disk-loaded command processors.
 ; HL points to writable CR/NUL-terminated text. Commands may change HL/BC/DE.
 ; Push a resident completion address because another overlay replaces this
@@ -423,6 +337,10 @@ _call_reject:
 	ld	a,ILLFILNAM$
 	or	a		; NZ/error status for the resident completion routine
 	ret
+;
+; ======================================================================
+; 4700 - End Of Overlay
+; ======================================================================
 
 FREE_OVERLAYC	EQU	OVERLY + $200 - $
 ;
