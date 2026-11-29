@@ -1,7 +1,18 @@
 
 ## Version - Beta 2
 
-#### Unreleased
+#### November 2026
+
+Headline features
+* DOS Command line Input History
+* Logical drive's :1 - :9 using ASSIGN Command
+* Upgraded DIR, COPY, DEL, MOVE, RENAME Commands
+* DIR command can be aborted with BREAK
+* "/USR" directory fallback, if no file found
+* Basic Sequential File IO support
+* Basic KILL "FILENAME" added
+* Basic CMD "COMMAND" added
+* Vastly improved User Guide
 
 New Features
 * [RS] DOS Command line Input History, with up to 20 items
