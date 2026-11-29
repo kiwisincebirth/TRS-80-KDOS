@@ -104,7 +104,7 @@ RUN_ER2:
 	jp	@ERROR		; DOS ERROR
 ;
 ; Get the length of the string.
-; Also in OverlayD, OverlayL, and OverlayO
+; Also in OverlayD, OverlayL, and OverlayO, OverlayP
 ;
 _STR_LEN:
 	push	de		; save PCB pointer

@@ -71,7 +71,7 @@ _DOCMD1:
 _read_result
 	;
 	; check result of the operation, either command or arguments
-	call    api_WAIT	; wait for reslt
+	call    api_WAIT	; wait for result
 	jp      nz,@ERROR	; Command Failed
 	;
 	and     STATUS_DRQ	; mask DRQ status
@@ -96,7 +96,7 @@ _DOCMD9
 ; ----------------------------------------------------------------------
 ;
 ; Get the length of the string.
-; Also in OverlayD, OverlayL, and OverlayO
+; Also in OverlayD, OverlayL, and OverlayO, OverlayP
 ;
 _STR_LEN:
 	push	de		; save PCB pointer

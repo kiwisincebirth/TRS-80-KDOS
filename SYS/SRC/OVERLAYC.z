@@ -256,6 +256,9 @@ LOOKUPTAB
 	DB	'EI',0
 	JP	_int_enable
 	;
+	DB	'FREE',0
+	SUPERV	S_FREECMD
+	;
 	DB	'HELP',0
 	SUPERV	S_HELPCMD
 	;

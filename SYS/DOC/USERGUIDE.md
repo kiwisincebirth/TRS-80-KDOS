@@ -177,6 +177,7 @@ The table below gives example of a Wildcard "Pattern", and if each file would be
 | H*.*       | Yes        | No     | No        | No    | Prefix match `H` with an extension (requires a dot)        |
 | H*.        | No         | Yes    | No        | No    | Prefix match `H` without extension                         |
 | H*         | Yes        | Yes    | No        | No    | Prefix match `H` regardless of extension                   |
+
 ### Directories
 
 Directories are fully supported, you can nest directories in a hierarchical
@@ -282,6 +283,7 @@ Below is a summary of the suppoerted DOS commands.
 | DIR {wildcard}     | display directory contents     | LS                   |
 | DI                 | Disable Interrupts / RTC       |                      |
 | EI                 | Enable Interrupts / RTC        |                      |
+| FREE               | Display Volume information     |                      |
 | HELP               | Display a summary of commands  |                      |
 | LIST {filename}    | List File (text) to the screen | TYPE                 |
 | LOAD {filename}    | Load a CMD program             |                      |
@@ -517,6 +519,16 @@ DI
 Where:
 - EI - enable interrupts
 - DI - disables interrupts
+
+### FREE Command
+
+Displays information about the mounted Volumes
+
+#### Syntax
+
+```text
+FREE
+```
 
 ### HELP Command
 

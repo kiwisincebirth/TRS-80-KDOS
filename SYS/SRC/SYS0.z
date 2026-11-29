@@ -593,12 +593,12 @@ ifdef	@D_PICOENHANCED
 ; The MSB is *ALWAYS* a constant $33
 ; The LSB is between $E0 thru $FC
 ;
-	OR	$E0		; Mask is 111xxxxx (top 3 bits as 0)
+	OR	$E0		; Mask is 111xxxxx (top 3 bits as 1)
 	SLA	a		; then rotate to be 1xxxxx00
 	SLA	a		; LSB is $80 -> $FC
 	ld	(_sup_jump+1),a
 	;
-;	ld	a,$33		; MSB is $33
+;	ld	a,$33		; MSB is always $33
 ;	ld	(_sup_jump+2),a
 	;
 	pop	af		; restore registers

@@ -88,8 +88,14 @@ VIRTUAL_END
 
 ; File System Command
 ; No ret from this, back to dos
-VIRTUAL_PAGE _basic_overs, PAGE_OVERLAYO
+VIRTUAL_PAGE _basic_overo, PAGE_OVERLAYO
 include	overlayo.z
+VIRTUAL_END
+
+; Console Commands
+; No ret from this, back to dos
+VIRTUAL_PAGE _basic_overp, PAGE_OVERLAYP
+include	overlayp.z
 VIRTUAL_END
 
 ; Time Related Functions

@@ -28,6 +28,7 @@ overlays:
 	@${zmacbin} overlayi.z
 	@${zmacbin} overlayl.z
 	@${zmacbin} overlayo.z
+	@${zmacbin} overlayp.z
 	@${zmacbin} overlayt.z
 
 extras:
@@ -49,6 +50,7 @@ deploy:
 	@cp zout/overlayi.cim ../overlayi.sys
 	@cp zout/overlayl.cim ../overlayl.sys
 	@cp zout/overlayo.cim ../overlayo.sys
+	@cp zout/overlayp.cim ../overlayp.sys
 	@cp zout/overlayt.cim ../overlayt.sys
 	@cp zout/keyboard.cmd ../KEYBOARD.CMD
 

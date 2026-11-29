@@ -21,6 +21,7 @@ set -e
 #./zmac overlayi.z --oo lst,cim
 #./zmac overlayl.z --oo lst,cim
 #./zmac overlayo.z --oo lst,cim
+#./zmac overlayp.z --oo lst,cim
 #./zmac overlayt.z --oo lst,cim
 #
 #echo Building Keyboard
@@ -43,6 +44,7 @@ set -e
 #cp zout/overlayi.cim ../overlayi.sys
 #cp zout/overlayl.cim ../overlayl.sys
 #cp zout/overlayo.cim ../overlayo.sys
+#cp zout/overlayp.cim ../overlayp.sys
 #cp zout/overlayt.cim ../overlayt.sys
 #cp zout/keyboard.cmd ../KEYBOARD.CMD
 
@@ -62,6 +64,7 @@ cp zout/overlayh.cim ~/Documents/FreHD/SYS/overlayh.sys
 cp zout/overlayi.cim ~/Documents/FreHD/SYS/overlayi.sys
 cp zout/overlayl.cim ~/Documents/FreHD/SYS/overlayl.sys
 cp zout/overlayo.cim ~/Documents/FreHD/SYS/overlayo.sys
+cp zout/overlayp.cim ~/Documents/FreHD/SYS/overlayp.sys
 cp zout/overlayt.cim ~/Documents/FreHD/SYS/overlayt.sys
 cp zout/keyboard.cmd ~/Documents/FreHD/KEYBOARD.CMD
 
@@ -90,6 +93,7 @@ cp zout/overlayh.cim /Volumes/KDOS/SYS/overlayh.sys
 cp zout/overlayi.cim /Volumes/KDOS/SYS/overlayi.sys
 cp zout/overlayl.cim /Volumes/KDOS/SYS/overlayl.sys
 cp zout/overlayo.cim /Volumes/KDOS/SYS/overlayo.sys
+cp zout/overlayp.cim /Volumes/KDOS/SYS/overlayp.sys
 cp zout/overlayt.cim /Volumes/KDOS/SYS/overlayt.sys
 cp zout/keyboard.cmd /Volumes/KDOS/SYS/KEYBOARD.CMD
 cp ../DOC/*.md /Volumes/KDOS/SYS/DOC
