@@ -33,7 +33,7 @@ endif
 ;
 _HELP_MSG:
 	; Version Information Included
-	defb 'kDOS - (ver Beta.2)', ENTER
+	defb 'kDOS - (ver Beta.3)', ENTER
 	defb '  Press <Enter> to switch from BASIC to DOS : prompt', ENTER
 	defb '  Programs can be run by typing name of CMD file', ENTER
 	defb 'DOS Commands', ENTER
