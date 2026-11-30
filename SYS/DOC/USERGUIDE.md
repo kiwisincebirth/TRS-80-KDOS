@@ -23,19 +23,36 @@ To use this project you will require
 
 ## Installation
 
-Format the SD card using FAT32
+### SD Card
 
-Copy the files provided to the SD card, ensuring that the /SYS folder is created
+First you need to Format an SD card using FAT32/16/12 (suggest FAT32), then 
+copy the files provided to the SD card, ensuring that the `/SYS` folder is
+transferred in it entirity.
 
-If necessary change EnableHighRAM in `HARDWARE.CFG` if running on 16KB machine.
+If running on 16KB machine (no expansion interface. Edit the file 
+`\SYS\HARDWARE.CFG` on the SD card and set "EnableHighRAM=1" 
 
 Copy any other files you want, to any directory structure you like.
 Ensure you name files accounting to 8.3 file naming. Longer file names are
 truncated to 8.3 but this is not recommended
 
-Install the RP2350 firmware (from /FIRMWARE) onto the (RP2350) Floppy-80 M1
+Please avoid the `/SYS` folder as this is reserved. However `/USR` can be used
+as a fallback for common read-only files, utilities and application programs.
+Any files placed in this folder will be found automatically by the system if 
+not found in your current dirctory.
+
+### Firmware
+
+Install the RP2350 firmware (from `/FIRMWARE`) onto the (RP2350) Floppy-80 M1.
+To do this you need to connect the board to USB on a modern computer while holding
+down the "Boot" button. You should see a mounted USB drive appear. Copy the `U2F`
+to the drive. Once copied the drive will disconnect, and the Pico reboot.
+It is now safe to disconnect it from USB
 
 ## Startup
+
+Ensure the SD card is installed in the Floppy-80, then plug the Floppy-80 into 
+your Model 1, and power on the computer.
 
 Once started you should see the message "kDOS Loaded", and be dropped into a BASIC
 "READY>" Prompt. On a modern Enhanced L2 ROM
@@ -201,7 +218,8 @@ Standard commands such as CD, PWD, MKDIR, etc. exist to manipulate directories
 #### /SYS Directory
 
 The `/SYS` directory holds the system files, be careful about deleting 
-or replacing these as they used to boot the system
+or replacing these as they used to boot the system. This folder should
+be left alone it really should be considered reserved.
 
 #### /USR Directory
 
