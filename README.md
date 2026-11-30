@@ -39,11 +39,11 @@ Core Features
 * BASIC features
   * Extended Basic functions are supported
   * Long error messages ar displayed
-  * Disk File IO Statements are currently NOT supported
+  * Disk File IO Statements (sequential only) are supported.
 * Has a Low memory overhead than a traditional DOS
   * Requires about 0.5Kb of main memory space.
   * Uses virtual memory from $3000-$37DF
-  * 47800 Bytes Free, compared with 48350 on Level 2 BASIC 
+  * 47850 Bytes Free, compared with 48350 on Level 2 BASIC 
   * Memory from $4500 is available for application usage.
 
 ## Components
@@ -54,7 +54,8 @@ This solution requires:
 * SD Card for OS and user file storage.
 * Expansion Interface is NOT required
 
-This project Requires a Pico 2 (RP2350), an original Pico (RP2040) is **NOT** Supported
+The Floppy80 must be populated with a Pico2 (RP2350), 
+an original Pico (RP2040) is **NOT** Supported
 
 While the Floppy 80 is the primary hardware required by this solution,
 the FreHD is supported in a very basic form, mainly for emulation 
