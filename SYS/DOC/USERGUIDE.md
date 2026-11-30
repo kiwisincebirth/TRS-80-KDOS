@@ -30,7 +30,7 @@ copy the files provided to the SD card, ensuring that the `/SYS` folder is
 transferred in it entirity.
 
 If running on 16KB machine (no expansion interface. Edit the file 
-`\SYS\HARDWARE.CFG` on the SD card and set "EnableHighRAM=1" 
+`/SYS/HARDWARE.CFG` on the SD card and set "EnableHighRAM=1" 
 
 Copy any other files you want, to any directory structure you like.
 Ensure you name files accounting to 8.3 file naming. Longer file names are
